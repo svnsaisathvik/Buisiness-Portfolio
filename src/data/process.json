@@ -1,0 +1,22 @@
+[
+  {
+    "icon": "chat",
+    "title": "Free 15-minute call",
+    "text": "You tell me what's slowing you down, in your own words. No technical knowledge needed."
+  },
+  {
+    "icon": "clipboard",
+    "title": "Clear plan & quote",
+    "text": "I send a simple written plan: what I'll build, the price and the timeline. You decide with no pressure."
+  },
+  {
+    "icon": "hammer",
+    "title": "Build with check-ins",
+    "text": "You see progress as it happens and can give feedback along the way, so there are no surprises at the end."
+  },
+  {
+    "icon": "rocket",
+    "title": "Launch & hand-over",
+    "text": "I set everything live, show you how to use it, and stay around to fix anything that comes up."
+  }
+]

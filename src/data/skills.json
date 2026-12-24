@@ -1,0 +1,125 @@
+{
+  "filters": ["All", "Languages", "ML & AI", "Retrieval", "Data", "Systems & Web"],
+  "core": [
+    {
+      "name": "Python",
+      "mono": "Py",
+      "group": "Languages",
+      "tagline": "Research code & pipelines",
+      "text": "My main language for experiments, evaluation and data pipelines.",
+      "usedIn": "Every ML project"
+    },
+    {
+      "name": "PyTorch",
+      "mono": "Pt",
+      "group": "ML & AI",
+      "tagline": "Training & fine-tuning",
+      "text": "Residual U-Nets, ResNet / MobileNetV2 classifiers, and fine-tuning CLIP's ViT blocks.",
+      "usedIn": "Cloud Removal · VisualSearch"
+    },
+    {
+      "name": "PyTorch Geometric",
+      "mono": "PyG",
+      "group": "ML & AI",
+      "tagline": "Graph neural networks",
+      "text": "GCN, GIN and GraphGPS models, compared across six graph pooling methods.",
+      "usedIn": "GNN Bench"
+    },
+    {
+      "name": "Transformers",
+      "mono": "HF",
+      "group": "ML & AI",
+      "tagline": "Attention & embeddings",
+      "text": "Hugging Face Transformers and Sentence-Transformers (SBERT) for text representations.",
+      "usedIn": "FairExploration"
+    },
+    {
+      "name": "Contextual Bandits",
+      "mono": "UCB",
+      "group": "ML & AI",
+      "tagline": "Exploration under uncertainty",
+      "text": "Neural LinUCB for fairness-aware exploration in cold-start recommendation.",
+      "usedIn": "FairExploration"
+    },
+    {
+      "name": "CLIP · BLIP-2",
+      "mono": "MM",
+      "group": "Retrieval",
+      "tagline": "Multimodal learning",
+      "text": "Fused image embeddings and BLIP-2 image–text matching for re-ranking.",
+      "usedIn": "VisualSearch"
+    },
+    {
+      "name": "FAISS · HNSW",
+      "mono": "ANN",
+      "group": "Retrieval",
+      "tagline": "Vector search",
+      "text": "Approximate nearest-neighbour indexes over learned embeddings.",
+      "usedIn": "VisualSearch · FairExploration"
+    },
+    {
+      "name": "C++",
+      "mono": "C++",
+      "group": "Languages",
+      "tagline": "Algorithms",
+      "text": "Data structures and algorithm design, close to the metal.",
+      "usedIn": "DSA & algorithms"
+    },
+    {
+      "name": "C · POSIX",
+      "mono": "C",
+      "group": "Systems & Web",
+      "tagline": "Concurrency & sockets",
+      "text": "Multi-threaded TCP servers with pthreads, mutexes and raw file I/O.",
+      "usedIn": "Academia Portal"
+    },
+    {
+      "name": "SQL · PostgreSQL",
+      "mono": "SQL",
+      "group": "Data",
+      "tagline": "Relational schemas",
+      "text": "A unified results schema shared by four analytics pipelines.",
+      "usedIn": "NASA Logs"
+    },
+    {
+      "name": "MongoDB",
+      "mono": "Mdb",
+      "group": "Data",
+      "tagline": "Aggregation pipelines",
+      "text": "Skill matching with aggregation pipelines; 7× faster than MapReduce on 1.89M logs.",
+      "usedIn": "StackConnect · NASA Logs"
+    },
+    {
+      "name": "Hadoop · Hive · Pig",
+      "mono": "HDP",
+      "group": "Data",
+      "tagline": "Batch analytics",
+      "text": "MapReduce, Hive and Pig pipelines benchmarked over 1.89M HTTP logs.",
+      "usedIn": "NASA Logs"
+    },
+    {
+      "name": "React · Node.js",
+      "mono": "JS",
+      "group": "Systems & Web",
+      "tagline": "Full-stack apps",
+      "text": "React frontends and Express APIs with JWT auth and Socket.IO messaging.",
+      "usedIn": "StackConnect · this site"
+    },
+    {
+      "name": "LLM APIs",
+      "mono": "LLM",
+      "group": "ML & AI",
+      "tagline": "Applied LLMs",
+      "text": "Gemini-powered extraction of structured skills from unstructured résumés.",
+      "usedIn": "StackConnect"
+    }
+  ],
+  "inventory": [
+    { "group": "Languages", "items": ["Python", "C++", "C", "Java", "JavaScript", "SQL"] },
+    { "group": "ML & Deep Learning", "items": ["PyTorch", "PyTorch Geometric", "Hugging Face Transformers", "Sentence-Transformers", "scikit-learn", "NumPy", "pandas"] },
+    { "group": "AI Techniques", "items": ["Transformers & Attention", "GNNs (GCN, GIN, GraphGPS)", "Contextual Bandits", "Computer Vision", "Multimodal Learning", "LLM APIs", "Prompt Engineering"] },
+    { "group": "Retrieval & Evaluation", "items": ["FAISS", "HNSW", "CLIP", "BLIP-2", "YOLOv8", "Re-ranking", "Ablation Studies", "Robustness Testing"] },
+    { "group": "Data", "items": ["PostgreSQL", "MySQL", "MongoDB", "Hadoop", "Hive", "Pig"] },
+    { "group": "Web & Tools", "items": ["React", "Node.js", "Express", "Socket.IO", "Git", "Linux", "Jupyter"] }
+  ]
+}

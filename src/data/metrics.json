@@ -1,0 +1,44 @@
+[
+  {
+    "area": "Remote sensing",
+    "value": "0.9137",
+    "title": "SSIM on cloud removal",
+    "highlight": "32.67 dB PSNR",
+    "note": "Reconstructed Sentinel-2 imagery, residual U-Net with temporal weighting."
+  },
+  {
+    "area": "Retrieval",
+    "value": "0.8033",
+    "title": "Recall@15, visual search",
+    "highlight": "Beats frozen CLIP",
+    "note": "Fine-tuned the last 4 ViT blocks of CLIP on DeepFashion (52K images)."
+  },
+  {
+    "area": "Recommendation",
+    "value": "0.84",
+    "title": "Cold-start discovery rate",
+    "highlight": "Biased encoders: 0.18–0.44",
+    "note": "Fairness-aware Neural LinUCB across 3 datasets; beat 5 fairness baselines."
+  },
+  {
+    "area": "Vision",
+    "value": "99.07%",
+    "title": "Leaf detection accuracy",
+    "highlight": "86.3% disease classification",
+    "note": "Two-stage ResNet and MobileNetV2 pipeline, test set."
+  },
+  {
+    "area": "Graph learning",
+    "value": "8×",
+    "title": "Fewer parameters",
+    "highlight": "73.3% acc · 0.80 ROC-AUC",
+    "note": "GraphGPS at 48K parameters vs 386K for GCN, over 10 held-out seeds."
+  },
+  {
+    "area": "Data systems",
+    "value": "7×",
+    "title": "MongoDB vs MapReduce",
+    "highlight": "26s vs 183s on 1.89M logs",
+    "note": "Same 3 queries across MapReduce, Pig, Hive and MongoDB; 41× faster than Pig."
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "role": "Machine Learning Intern",
+    "org": "QuantTech LLM",
+    "orgNote": "Startup, IIT Indore",
+    "period": "Mar 2026 – May 2026",
+    "status": "Completed",
+    "focus": "Computer Vision · Deep Learning",
+    "link": "https://github.com/svnsaisathvik/Soyabean-Disease-Classification",
+    "outcomes": [
+      {
+        "tag": "2-stage CNN",
+        "text": "Developed a two-stage ResNet and MobileNetV2 pipeline for leaf detection and soybean disease classification."
+      },
+      {
+        "tag": "99.07% acc",
+        "text": "Reached 99.07% test accuracy on leaf detection and 86.3% on soybean disease classification."
+      }
+    ]
+  },
+  {
+    "role": "Research Intern",
+    "org": "Lab for Spatial Informatics",
+    "orgNote": "IIIT Hyderabad",
+    "period": "Aug 2025 – Dec 2025",
+    "status": "Completed",
+    "focus": "PyTorch · U-Net · Remote Sensing",
+    "link": "https://github.com/svnsaisathvik/Cloud-Removal",
+    "outcomes": [
+      {
+        "tag": "0.9137 SSIM",
+        "text": "Built a Sentinel-2 cloud removal pipeline using physics-based validity masks and exponential-decay temporal weighting, reaching 32.67 dB PSNR."
+      },
+      {
+        "tag": "26K patches",
+        "text": "Trained a residual U-Net on 26K image patches for 80 epochs with an L1 + MSE loss."
+      },
+      {
+        "tag": "25M px scenes",
+        "text": "Built a tiled inference pipeline with temporal sorting and weighted aggregation that scales to scenes of up to 25M pixels."
+      }
+    ]
+  },
+  {
+    "role": "Research Intern",
+    "org": "Computational Geometry & Topology Lab",
+    "orgNote": "IIIT Bangalore",
+    "period": "May 2025 – Dec 2025",
+    "status": "Completed",
+    "focus": "Graph Algorithms · Complexity",
+    "link": "",
+    "outcomes": [
+      {
+        "tag": "NP-hard",
+        "text": "Proved NP-hardness of q-colored Multi-Agent Path Finding (MAPF) on 2 × n grid graphs, and of 2-colored MAPF on general graphs."
+      },
+      {
+        "tag": "O(n²) optimal",
+        "text": "Designed an optimal O(n²) algorithm for unlabeled MAPF on full 2 × n grid graphs, with a proof of optimality."
+      }
+    ]
+  },
+  {
+    "role": "Teaching Assistant",
+    "org": "IIIT Bangalore",
+    "orgNote": "",
+    "period": "Aug 2024 – Dec 2024",
+    "status": "Completed",
+    "focus": "Linear Algebra · Algorithms",
+    "link": "",
+    "outcomes": [
+      {
+        "tag": "Mentoring",
+        "text": "Mentored undergraduate students in Linear Algebra and Design & Analysis of Algorithms."
+      }
+    ]
+  },
+  {
+    "role": "Organizer",
+    "org": "Synergy 2025",
+    "orgNote": "IIIT Bangalore technical fest",
+    "period": "Apr 2024 – Mar 2025",
+    "status": "Leadership",
+    "focus": "Events · Web · Sponsorships",
+    "link": "",
+    "outcomes": [
+      {
+        "tag": "700+ people",
+        "text": "Organized IIIT Bangalore's flagship technical fest for more than 700 participants."
+      },
+      {
+        "tag": "Web lead",
+        "text": "Led the website team that built and maintained the official fest site."
+      },
+      {
+        "tag": "Sponsorships",
+        "text": "Secured sponsorships through industry outreach."
+      }
+    ]
+  }
+]

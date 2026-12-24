@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sathvik | Websites, data tools &amp; AI for your business</title>
+    <meta name="description" content="I'm Sathvik, a software and AI engineer from IIIT Bangalore. I build websites, data and records tools, automations and practical AI features for small businesses and teams, and explain everything in plain language." />
+    <meta name="author" content="SVN Sai Sathvik" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sathvik | Websites, data tools &amp; AI for your business" />
+    <meta property="og:description" content="Websites, data tools, automations and AI for small businesses and teams. Book a free 15-minute call." />
+    <meta property="og:image" content="/images/sathvik.jpg" />
+    <meta name="theme-color" content="#f5f7f6" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/images/sathvik.webp" type="image/webp" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- set the theme before the page paints, so there's no flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          // light unless the visitor chose dark with the toggle
+          var dark = saved === "dark";
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          if (dark) document.querySelector('meta[name="theme-color"]').setAttribute("content", "#081315");
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

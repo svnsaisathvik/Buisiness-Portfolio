@@ -1,0 +1,74 @@
+[
+  {
+    "id": "websites",
+    "icon": "globe",
+    "color": "brand",
+    "title": "Business websites",
+    "goodFor": "Shops, clinics, tutors, NGOs",
+    "text": "A fast, good-looking website that tells customers who you are, what you offer and how to reach you, and works on every phone.",
+    "includes": [
+      "Design and build, start to finish",
+      "Mobile-friendly and quick to load",
+      "Contact form, WhatsApp button, map",
+      "Domain and hosting set up for you"
+    ],
+    "example": {
+      "label": "See StackConnect",
+      "target": "stackconnect"
+    }
+  },
+  {
+    "id": "data",
+    "icon": "database",
+    "color": "blue",
+    "title": "Data & records",
+    "goodFor": "Anyone living in spreadsheets",
+    "text": "Move customer lists, stock, bookings or student records out of scattered files into one organised system you can search in seconds.",
+    "includes": [
+      "One clean database for your records",
+      "Search, filters and simple reports",
+      "Logins with different access levels",
+      "Dashboards that update themselves"
+    ],
+    "example": {
+      "label": "See the 1.9M-record project",
+      "target": "nasa-logs"
+    }
+  },
+  {
+    "id": "automation",
+    "icon": "zap",
+    "color": "warm",
+    "title": "Automations",
+    "goodFor": "Teams repeating tasks daily",
+    "text": "Stop doing the same job by hand. I automate reports, data entry, reading documents, reminders and messages between your tools.",
+    "includes": [
+      "Read PDFs and scanned documents automatically",
+      "Auto-generated reports and summaries",
+      "Connect the tools you already use",
+      "Alerts and reminders that send themselves"
+    ],
+    "example": {
+      "label": "See the résumé reader",
+      "target": "stackconnect"
+    }
+  },
+  {
+    "id": "ai",
+    "icon": "sparkles",
+    "color": "violet",
+    "title": "AI features",
+    "goodFor": "Businesses curious about AI",
+    "text": "Practical AI where it actually helps: search by photo, spot problems in images, read documents, or answer customer questions.",
+    "includes": [
+      "Image recognition and photo search",
+      "Chat assistants built on your own information",
+      "Smart recommendations",
+      "Honest advice on whether AI is worth it for you"
+    ],
+    "example": {
+      "label": "See the crop-disease AI",
+      "target": "crop-disease"
+    }
+  }
+]

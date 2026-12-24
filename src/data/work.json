@@ -1,0 +1,129 @@
+[
+  {
+    "id": "stackconnect",
+    "category": "Website + AI",
+    "color": "brand",
+    "title": "A networking platform that reads résumés for you",
+    "problem": "Finding people with the right skills meant opening and reading every résumé by hand, including scanned copies.",
+    "built": "A full website where people upload a résumé. It reads the file (even scans) using text recognition and Google's Gemini AI, pulls out their skills, matches people with similar skills, and lets them chat in real time.",
+    "resultValue": "Live",
+    "resultText": "Deployed and running. Uploaded résumés turn into searchable skill profiles automatically.",
+    "tech": [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Gemini AI",
+      "Real-time chat"
+    ],
+    "visual": {
+      "type": "screenshot",
+      "src": "/images/work/stackconnect.jpg",
+      "url": "buildathon-2-0-actual.vercel.app"
+    },
+    "live": "https://buildathon-2-0-actual.vercel.app/",
+    "code": "https://github.com/KhSudhir2345/Buildathon-2.0---Actual",
+    "resultColor": "brand"
+  },
+  {
+    "id": "crop-disease",
+    "category": "AI for agriculture",
+    "color": "ok",
+    "title": "Spotting crop disease from a single photo",
+    "problem": "Checking soybean plants for disease by eye is slow and needs an expert on site.",
+    "built": "Built during my internship at QuantTech, a startup at IIT Indore: a two-step AI that first finds the leaf in a photo, then identifies the disease on it.",
+    "resultValue": "99%",
+    "resultText": "of leaves found correctly (99.07%), and 86.3% of diseases identified correctly on test photos.",
+    "tech": [
+      "Python",
+      "PyTorch",
+      "ResNet",
+      "MobileNetV2"
+    ],
+    "visual": {
+      "type": "leaf"
+    },
+    "live": "",
+    "code": "https://github.com/svnsaisathvik/Soyabean-Disease-Classification",
+    "resultColor": "brand-strong",
+    "short": {
+      "problem": "Checking soybean plants by eye is slow and needs an expert.",
+      "built": "At QuantTech (IIT Indore), a two-step AI that finds the leaf in a photo, then identifies the disease.",
+      "result": "of leaves found (99.07%), and 86.3% of diseases identified on test photos."
+    }
+  },
+  {
+    "id": "visual-search",
+    "category": "AI search",
+    "color": "violet",
+    "title": "Find a product by snapping a photo",
+    "problem": "Shoppers often know what they want but can't describe it in words, so text search lets them down.",
+    "built": "A search engine that compares a photo against 52,000 catalogue images and shows the closest matches, then double-checks the order with a second AI model.",
+    "resultValue": "80%",
+    "resultText": "of searches had the right product in the top 15 results, beating the off-the-shelf model.",
+    "tech": [
+      "Python",
+      "PyTorch",
+      "CLIP",
+      "Streamlit demo"
+    ],
+    "visual": {
+      "type": "search"
+    },
+    "live": "",
+    "code": "https://github.com/saisathviksvn/VR_Final_project",
+    "resultColor": "violet",
+    "short": {
+      "problem": "Text search fails when shoppers can't describe an item.",
+      "built": "Visual search over 52,000 catalogue photos, with a second AI model that re-checks the order.",
+      "result": "of searches had the right product in the top 15, beating the off-the-shelf model."
+    }
+  },
+  {
+    "id": "nasa-logs",
+    "category": "Data",
+    "color": "blue",
+    "title": "Making 1.9 million records answer questions in seconds",
+    "problem": "Big log files are slow to analyse, and it's hard to know which tool will be fastest before you commit to one.",
+    "built": "The same reports built four different ways (MapReduce, Pig, Hive and MongoDB) and tested side by side on 1.89 million real NASA web-server records, with one shared database for the results.",
+    "resultValue": "7×",
+    "resultText": "faster with the right tool: MongoDB answered in 26 seconds, versus 183 seconds for MapReduce.",
+    "tech": [
+      "Python",
+      "PostgreSQL",
+      "MongoDB",
+      "Hadoop"
+    ],
+    "visual": {
+      "type": "chart",
+      "unit": "s",
+      "bars": [
+        {
+          "label": "Pig",
+          "value": 1076
+        },
+        {
+          "label": "MapReduce",
+          "value": 183
+        },
+        {
+          "label": "Hive",
+          "value": 140
+        },
+        {
+          "label": "MongoDB",
+          "value": 26,
+          "best": true
+        }
+      ]
+    },
+    "live": "",
+    "code": "https://github.com/ashokCh-dev/No_Sql_final_project",
+    "resultColor": "brand-strong",
+    "short": {
+      "title": "Making 1.9M records answer questions in seconds",
+      "problem": "Big log files are slow to analyse.",
+      "built": "Tested MapReduce, Pig, Hive and MongoDB side by side on 1.89M real NASA server records.",
+      "result": "faster: MongoDB answered in 26s vs 183s for MapReduce."
+    }
+  }
+]

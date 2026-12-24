@@ -1,0 +1,26 @@
+[
+  {
+    "q": "How much will it cost?",
+    "a": "It depends on what you need. After a free 15-minute call I'll send you a fixed quote in writing, so you know the full price before any work starts."
+  },
+  {
+    "q": "How long does a project take?",
+    "a": "You'll get a timeline together with the quote. A simple website or a single automation is usually much quicker than a full data system or an AI feature."
+  },
+  {
+    "q": "I'm not technical. Is that a problem?",
+    "a": "Not at all. Describe the problem the way you'd explain it to a friend. I'll handle the technical side and explain every decision in plain language."
+  },
+  {
+    "q": "Can you work with what I already have?",
+    "a": "Yes. If you already have a website, spreadsheets or tools, I can improve or connect them instead of starting over."
+  },
+  {
+    "q": "Will I be able to make changes myself?",
+    "a": "If you want to, yes. I'll set things up so everyday updates are easy, and show you how to make them."
+  },
+  {
+    "q": "Do you work with clients outside Bengaluru?",
+    "a": "Yes. Everything works over video calls, WhatsApp and email, wherever you are."
+  }
+]

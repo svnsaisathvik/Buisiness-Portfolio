@@ -1,0 +1,34 @@
+{
+  "name": "SVN Sai Sathvik",
+  "shortName": "Sathvik",
+  "initials": "SS",
+  "role": "Software & AI engineer",
+  "tagline": "Websites, data tools and AI for small businesses and teams",
+  "location": "Bengaluru, India",
+  "email": "saisathviksvn@gmail.com",
+  "whatsapp": "917416226695",
+  "booking": "",
+  "github": "https://github.com/svnsaisathvik",
+  "linkedin": "https://www.linkedin.com/in/svn-sai-sathvik-9b944a281",
+  "resume": "/SVN_Sai_Sathvik_Resume.pdf",
+  "photo": "/images/sathvik.jpg",
+  "photoWebp": "/images/sathvik.webp",
+  "avatar": "/images/sathvik-avatar.jpg",
+  "education": {
+    "school": "IIIT Bangalore",
+    "schoolFull": "International Institute of Information Technology Bangalore",
+    "degree": "Integrated M.Tech in Computer Science and Engineering",
+    "period": "Jul 2023 – Jul 2028",
+    "cgpa": "3.64 / 4.0",
+    "coursework": [
+      "Machine Learning",
+      "Probability & Statistics",
+      "Recommendation Systems",
+      "Computer Vision",
+      "Database Management Systems",
+      "Data Structures & Algorithms",
+      "Design & Analysis of Algorithms",
+      "Operating Systems"
+    ]
+  }
+}

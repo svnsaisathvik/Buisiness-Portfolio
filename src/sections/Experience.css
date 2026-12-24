@@ -1,0 +1,146 @@
+.timeline__bar {
+  padding: 18px 28px;
+}
+
+.timeline__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  padding: 40px 40px 40px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.5s var(--ease);
+}
+
+.timeline__row:last-child {
+  border-bottom: 0;
+}
+
+/* accent marker that slides in on hover */
+.timeline__row::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s var(--ease);
+}
+
+.timeline__row:hover {
+  background: var(--surface);
+}
+
+.timeline__row:hover::before {
+  transform: scaleY(1);
+}
+
+.timeline__when {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.timeline__index {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.timeline__sep {
+  opacity: 0.6;
+}
+
+.timeline__role {
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 2.8vw, 36px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.timeline__org {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timeline__org span {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.timeline__focus {
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.timeline__link {
+  margin-top: 18px;
+}
+
+.timeline__what > .label {
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+}
+
+.timeline__what ul {
+  display: grid;
+  gap: 16px;
+}
+
+.timeline__what li {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.timeline__what li .tag {
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.timeline__what li p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .timeline__row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .timeline__bar .label--soft {
+    display: none;
+  }
+  .timeline__what li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .timeline__what li .tag {
+    justify-self: start;
+  }
+}

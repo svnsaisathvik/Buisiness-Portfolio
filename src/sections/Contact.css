@@ -1,0 +1,277 @@
+.contact-band {
+  overflow: hidden;
+}
+
+.contact-band__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 24rem at 50% -10%, rgb(45 212 191 / 0.2), transparent 70%),
+    radial-gradient(28rem 18rem at 100% 100%, rgb(255 209 102 / 0.08), transparent 70%);
+}
+
+.contact-band .container {
+  position: relative;
+}
+
+/* ---------- heading ---------- */
+.contact-head {
+  display: grid;
+  justify-items: center;
+  max-width: 760px;
+  margin: 0 auto clamp(44px, 6vw, 72px);
+  text-align: center;
+}
+
+.contact-head__avatar {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--brand);
+  box-shadow: 0 0 0 6px rgb(45 212 191 / 0.15);
+}
+
+.contact-head__title {
+  margin-top: 18px;
+  font-size: clamp(36px, 5.2vw, 64px);
+}
+
+.contact-head .lede {
+  margin-top: 18px;
+  max-width: 56ch;
+}
+
+/* ---------- layout ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.contact__ways {
+  display: grid;
+  gap: 14px;
+}
+
+/* ---------- a "way to reach me" card ---------- */
+.way {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.way__icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.way--whatsapp .way__icon {
+  background: rgb(37 211 102 / 0.14);
+  color: #25d366;
+}
+
+.way--email .way__icon {
+  background: rgb(255 209 102 / 0.14);
+  color: var(--sun);
+}
+
+.way__body h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.way__body p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.way__body strong {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.way__link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.way__link:hover {
+  text-decoration-color: var(--brand);
+}
+
+.way__btn {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 10px;
+}
+
+/* ---------- form card ---------- */
+.contact__card {
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.contact__form {
+  display: grid;
+  gap: 18px;
+}
+
+.contact__form-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field__label {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field__label i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--dark-bg) 60%, var(--surface));
+  color: var(--ink);
+  font: inherit;
+  font-size: 15.5px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+/* ---------- topic chips ---------- */
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink-soft);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.topic:hover {
+  border-color: var(--brand);
+  color: var(--ink);
+}
+
+.topic.is-on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+/* ---------- submit ---------- */
+.contact__submit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.contact__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+.contact__note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 960px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+  .contact__submit .btn {
+    flex: 1 1 100%;
+  }
+  .way {
+    padding: 18px;
+  }
+}

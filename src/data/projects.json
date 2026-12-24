@@ -1,0 +1,198 @@
+[
+  {
+    "id": "gnn",
+    "title": "Graph-Level Classification with GNNs",
+    "short": "GNN Bench",
+    "subtitle": "Molecule mutagenicity prediction",
+    "kind": "Research project",
+    "year": "2026",
+    "date": "Aug 2026 – Nov 2026",
+    "status": "Completed",
+    "featured": true,
+    "description": "Built and tuned GCN, GIN and GraphGPS (local message passing with global multi-head attention) to predict molecule mutagenicity on the FRANKENSTEIN dataset of 4,337 molecular graphs.",
+    "challenge": "Predict mutagenicity from molecular graph structure, where untuned baselines stayed stuck at the 55% majority-class rate.",
+    "approach": "A 30-configuration grid search over GCN, GIN and GraphGPS, six pooling methods compared, and ablations that show where the signal lives.",
+    "highlights": [
+      "Ran a 30-configuration grid search (3 seeds each) and reported test results over 10 held-out seeds.",
+      "Compared 6 graph pooling methods: mean, max, sum, SAGPool, DiffPool and MinCutPool.",
+      "Positional encodings and residual connections added 2 to 6 points of accuracy.",
+      "Removing graph edges dropped accuracy to chance, showing the structure carries the signal."
+    ],
+    "metric": {
+      "value": "73.3%",
+      "label": "Accuracy · 0.80 ROC-AUC",
+      "note": "GraphGPS matched the best results with 8× fewer parameters than GCN (48K vs 386K)."
+    },
+    "technologies": ["Python", "PyTorch Geometric", "GraphGPS", "GIN", "GCN"],
+    "github": "https://github.com/gouravanirudh05/Graph-Level-Classification-using-GNNS",
+    "live": ""
+  },
+  {
+    "id": "visual-search",
+    "title": "Visual Product Search Engine",
+    "short": "VisualSearch",
+    "subtitle": "Query-by-image retrieval",
+    "kind": "Course project",
+    "year": "2026",
+    "date": "Mar 2026 – Apr 2026",
+    "status": "Completed",
+    "featured": true,
+    "description": "A query-by-image retrieval system on DeepFashion (52K images, 7,982 items) that fuses YOLOv8, BLIP-2 and CLIP features into a single 512-d embedding space indexed with HNSW.",
+    "challenge": "Find visually similar fashion products from a single photo across 52K images and 7,982 items.",
+    "approach": "Fuse YOLOv8, BLIP-2 and CLIP features into one 512-d space, index it with HNSW, and re-rank with BLIP-2 image–text matching.",
+    "highlights": [
+      "Fine-tuned the last 4 ViT blocks of CLIP, outperforming the frozen-CLIP baseline.",
+      "Added BLIP-2 image–text matching to re-rank the retrieved results.",
+      "Indexed the fused 512-d embeddings with HNSW for fast approximate search.",
+      "Shipped a Streamlit demo and a batch-evaluation CLI."
+    ],
+    "metric": {
+      "value": "0.8033",
+      "label": "Recall@15",
+      "note": "Fine-tuned CLIP beat the frozen-CLIP baseline on DeepFashion retrieval."
+    },
+    "technologies": ["PyTorch", "CLIP", "BLIP-2", "YOLOv8", "HNSW", "Streamlit"],
+    "github": "https://github.com/saisathviksvn/VR_Final_project",
+    "live": ""
+  },
+  {
+    "id": "fairexploration",
+    "title": "FairExploration",
+    "short": "FairExplore",
+    "subtitle": "Fairness-aware recommendation",
+    "kind": "Research project",
+    "year": "2026",
+    "date": "Jan 2026 – Jun 2026",
+    "status": "Completed",
+    "featured": true,
+    "description": "A four-component, fairness-aware recommendation framework built on Neural LinUCB contextual bandits, designed to help new creators get discovered.",
+    "challenge": "Neural encoders carried a warm-start bias that buried new creators: discovery fell to 0.44 on Twitch and 0.18 on KuaiRand.",
+    "approach": "A 4-component framework on Neural LinUCB contextual bandits, using SBERT embeddings and FAISS similarity search.",
+    "highlights": [
+      "Designed a 4-component framework on Neural LinUCB contextual bandits for cold-start creator discovery.",
+      "Identified a warm-start bias in neural encoders that cut Cold-start Creator Discovery Rate (CCDR) to 0.44 (Twitch) and 0.18 (KuaiRand).",
+      "Restored CCDR to 0.74, 0.84 and 0.77 across 3 datasets.",
+      "Outperformed 5 fairness baselines, including FairRec, APAS, FairCo and CPFair."
+    ],
+    "metric": {
+      "value": "0.84",
+      "label": "Peak CCDR across 3 datasets",
+      "note": "Up from 0.18–0.44 under warm-start bias; beat 5 fairness baselines."
+    },
+    "technologies": ["PyTorch", "SBERT", "FAISS", "Neural LinUCB", "Transformers"],
+    "github": "https://github.com/saisreekantam/RecSys",
+    "live": ""
+  },
+  {
+    "id": "cloud-removal",
+    "title": "Sentinel-2 Cloud Removal",
+    "short": "CloudRemoval",
+    "subtitle": "Satellite image reconstruction",
+    "kind": "Research internship · IIIT Hyderabad",
+    "year": "2025",
+    "date": "Aug 2025 – Dec 2025",
+    "status": "Completed",
+    "featured": true,
+    "description": "A deep learning pipeline that reconstructs cloud-covered Sentinel-2 satellite imagery, built at the Lab for Spatial Informatics, IIIT Hyderabad.",
+    "challenge": "Reconstruct ground truth hidden under clouds in Sentinel-2 scenes, at full-scene scale.",
+    "approach": "Physics-based validity masks, exponential-decay temporal weighting and a residual U-Net, with a tiled inference pipeline for very large scenes.",
+    "highlights": [
+      "Built the pipeline on physics-based validity masks and exponential-decay temporal weighting.",
+      "Trained a residual U-Net on 26K image patches for 80 epochs with an L1 + MSE loss.",
+      "Built tiled inference with temporal sorting and weighted aggregation for scenes of up to 25M pixels.",
+      "Reached 0.9137 SSIM and 32.67 dB PSNR on reconstructed imagery."
+    ],
+    "metric": {
+      "value": "0.9137",
+      "label": "SSIM · 32.67 dB PSNR",
+      "note": "Measured on reconstructed Sentinel-2 imagery."
+    },
+    "technologies": ["PyTorch", "U-Net", "Sentinel-2", "TerraMind", "Remote Sensing"],
+    "github": "https://github.com/svnsaisathvik/Cloud-Removal",
+    "live": ""
+  },
+  {
+    "id": "stackconnect",
+    "title": "StackConnect",
+    "short": "StackConnect",
+    "subtitle": "Developer networking platform",
+    "kind": "Full-stack build",
+    "year": "2026",
+    "date": "May 2026 – Jun 2026",
+    "status": "Live",
+    "featured": false,
+    "description": "A deployed full-stack developer networking platform with an LLM-powered résumé-ingestion pipeline that turns unstructured résumés into structured skills.",
+    "challenge": "Match developers by real skills when all you have is unstructured, often scanned, résumés.",
+    "approach": "pdf-parse, Tesseract OCR and the Gemini API to extract skills, then MongoDB aggregation and fuzzy search to match people.",
+    "highlights": [
+      "Built a résumé-ingestion pipeline combining pdf-parse, Tesseract OCR and the Google Gemini API.",
+      "Matched developers by skill using MongoDB aggregation pipelines and Levenshtein fuzzy search.",
+      "React frontend and Node.js/Express backend with JWT authentication.",
+      "Real-time messaging over Socket.IO."
+    ],
+    "metric": {
+      "value": "LLM",
+      "label": "Résumé → structured skills",
+      "note": "OCR plus the Gemini API turn uploaded résumés into searchable skill profiles."
+    },
+    "technologies": ["React", "Node.js", "Express", "MongoDB", "Socket.IO", "Gemini API"],
+    "github": "https://github.com/KhSudhir2345/Buildathon-2.0---Actual",
+    "live": "https://buildathon-2-0-actual.vercel.app/"
+  },
+  {
+    "id": "nasa-logs",
+    "title": "NASA Log Analytics",
+    "short": "NASA Logs",
+    "subtitle": "Four-pipeline big-data benchmark",
+    "kind": "Course project",
+    "year": "2026",
+    "date": "Jan 2026 – May 2026",
+    "status": "Completed",
+    "featured": false,
+    "description": "An analytics framework that runs the same queries through MapReduce, Pig, Hive and MongoDB over 1.89M NASA HTTP logs, with a unified PostgreSQL schema and a Python CLI.",
+    "challenge": "Compare four big-data engines fairly on the same 1.89M-record workload, malformed records included.",
+    "approach": "Three analytics queries implemented in every pipeline with identical outputs, a unified PostgreSQL results schema and one Python CLI to run them.",
+    "highlights": [
+      "Built 4 pipelines (MapReduce, Pig, Hive, MongoDB) over 1.89M NASA HTTP logs.",
+      "Implemented 3 analytics queries with identical outputs across every pipeline.",
+      "Handled malformed log records robustly in all pipelines.",
+      "Hive (140s) beat MapReduce (183s) by bundling all 3 queries into one JVM invocation."
+    ],
+    "metric": {
+      "value": "7×",
+      "label": "MongoDB vs MapReduce",
+      "note": "26s vs 183s on 1.89M records, and 41× faster than Pig (1,076s)."
+    },
+    "technologies": ["Python", "PostgreSQL", "Hadoop", "Hive", "Pig", "MongoDB"],
+    "github": "https://github.com/ashokCh-dev/No_Sql_final_project",
+    "live": ""
+  },
+  {
+    "id": "academia-portal",
+    "title": "Academia Portal",
+    "short": "Academia",
+    "subtitle": "Multi-threaded course registration",
+    "kind": "Systems project",
+    "year": "2025",
+    "date": "Mar 2025 – May 2025",
+    "status": "Completed",
+    "featured": false,
+    "description": "A multi-threaded client–server course registration system written in C over TCP sockets, supporting three user roles.",
+    "challenge": "Serve many concurrent users safely with nothing but C, sockets and the file system.",
+    "approach": "Detached pthreads per client, mutexes around shared records, and persistence built directly on POSIX file I/O system calls.",
+    "highlights": [
+      "Client–server architecture over TCP sockets with 3 user roles.",
+      "Concurrent client sessions served by detached pthreads.",
+      "Mutex synchronization guards shared records.",
+      "Role-based authentication and persistent storage on low-level POSIX file I/O."
+    ],
+    "metric": {
+      "value": "C",
+      "label": "Sockets · pthreads · POSIX I/O",
+      "note": "No frameworks: concurrency and storage built from system calls."
+    },
+    "technologies": ["C", "POSIX Sockets", "pthreads", "File I/O", "Linux"],
+    "github": "https://github.com/svnsaisathvik/Academia-Portal",
+    "live": ""
+  }
+]

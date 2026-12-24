@@ -1,0 +1,75 @@
+.rcontact__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+
+.rcontact__title {
+  margin-top: 18px;
+  font-size: clamp(34px, 4.6vw, 58px);
+}
+
+.rcontact__copy .lede {
+  margin-top: 18px;
+}
+
+.rcontact__actions {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.rcontact__email {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.rcontact__email .btn {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.rcontact__copy-btn {
+  flex-shrink: 0;
+}
+
+.rcontact__copied {
+  position: absolute;
+  left: 100%;
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.rcontact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rcontact__home {
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .rcontact__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rcontact__copied {
+    position: static;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .rcontact__email .btn {
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+}
