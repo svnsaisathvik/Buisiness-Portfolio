@@ -1,0 +1,172 @@
+/* "Book a free call" pop-up (native <dialog>, so focus and Esc are handled by the browser) */
+.call-dialog {
+  width: min(600px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.call-dialog::backdrop {
+  background: rgb(8 19 21 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.call-dialog[open] {
+  animation: call-dialog-in 0.35s var(--ease);
+}
+
+.call-dialog[open]::backdrop {
+  animation: call-dialog-fade 0.35s ease;
+}
+
+@keyframes call-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes call-dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.call-dialog__inner {
+  position: relative;
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.call-dialog__x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.call-dialog__x:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.call-dialog__form {
+  display: grid;
+  gap: 18px;
+}
+
+.call-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-right: 40px; /* clear the close button */
+}
+
+.call-dialog__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.call-dialog__title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.call-dialog__lede {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* the shared fields are styled for the dark contact band; give them light-surface colours here */
+.call-dialog .field input,
+.call-dialog .field textarea {
+  background: var(--bg);
+}
+
+.call-dialog .field textarea {
+  min-height: 84px;
+}
+
+.call-dialog .topics {
+  margin-top: 4px;
+}
+
+.call-dialog .topic {
+  padding: 8px 14px;
+  font-size: 13.5px;
+}
+
+.call-dialog__submit {
+  justify-self: start;
+}
+
+.call-dialog__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* ---------- after sending ---------- */
+.call-dialog__done {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 24px 8px 8px;
+  text-align: center;
+}
+
+.call-dialog__done-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ok) 16%, transparent);
+  color: var(--ok);
+}
+
+.call-dialog__done .call-dialog__lede {
+  max-width: 380px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 560px) {
+  .call-dialog__submit {
+    justify-self: stretch;
+  }
+  .call-dialog__head {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-dialog[open],
+  .call-dialog[open]::backdrop {
+    animation: none;
+  }
+}

@@ -25,9 +25,19 @@ export function whatsappHref(
   return `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
-// Set "booking" in profile.json to a Calendly (or similar) link and every
-// "Book a free call" button uses it. Until then the button opens an email.
+// Every "Book a free call" button, in order of preference:
+// 1. "booking" in profile.json set to a Calendly (or similar) link: opens it.
+// 2. "formKey" set: opens the call-request pop-up (components/CallRequest.jsx),
+//    which sends the request straight to my inbox.
+// 3. neither: opens the visitor's email app with a request filled in.
 export const bookingIsLink = Boolean(profile.booking);
+
+const CALL_EVENT = "call-request:open";
+export const openCallRequest = () => window.dispatchEvent(new Event(CALL_EVENT));
+export const onCallRequest = (handler) => {
+  window.addEventListener(CALL_EVENT, handler);
+  return () => window.removeEventListener(CALL_EVENT, handler);
+};
 
 export const bookingHref = profile.booking
   ? profile.booking
@@ -39,4 +49,13 @@ export const bookingHref = profile.booking
 // props to spread on an <a>: external links open in a new tab
 export const bookingLinkProps = bookingIsLink
   ? { href: bookingHref, target: "_blank", rel: "noreferrer" }
-  : { href: bookingHref };
+  : profile.formKey
+    ? {
+        href: "#contact",
+        "aria-haspopup": "dialog",
+        onClick: (event) => {
+          event.preventDefault();
+          openCallRequest();
+        },
+      }
+    : { href: bookingHref };

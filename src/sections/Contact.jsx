@@ -10,6 +10,7 @@ import {
   whatsappDisplay,
   whatsappHref,
 } from "../lib/contact";
+import { canSendDirectly, sendToInbox } from "../lib/sendForm";
 import {
   ArrowUpRight,
   CalendarIcon,
@@ -22,11 +23,6 @@ import {
 
 const TOPICS = ["Website", "Data & records", "Automation", "AI feature", "Not sure yet"];
 const EMPTY = { name: "", reach: "", message: "" };
-
-// Messages are delivered to my inbox by Web3Forms (free form-to-email service).
-// The access key in profile.json is public by design: it can only send to my inbox.
-const FORM_ENDPOINT = "https://api.web3forms.com/submit";
-const looksLikeEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
 function Contact() {
   const formRef = useRef(null);
@@ -61,8 +57,8 @@ function Contact() {
     event.preventDefault();
     if (status === "sending") return;
 
-    // no key configured: fall back to the visitor's email app
-    if (!profile.formKey) {
+    // no Web3Forms key configured: fall back to the visitor's email app
+    if (!canSendDirectly) {
       window.location.href = mailtoHref(subject(), compose());
       setStatus("email-app");
       return;
@@ -75,30 +71,18 @@ function Contact() {
     }
 
     setStatus("sending");
-    const reach = form.reach.trim();
-    const payload = {
-      access_key: profile.formKey,
-      subject: subject(),
-      from_name: `${form.name.trim()} (via website)`,
-      name: form.name.trim(),
-      "reply to": reach,
-      "needs help with": topics.length ? topics.join(", ") : "Not specified",
-      message: form.message.trim(),
-    };
-    // an email address becomes the reply-to, so "Reply" in Gmail goes straight to them
-    if (looksLikeEmail(reach)) payload.email = reach;
-
     try {
-      // sent as form data (not JSON) so the browser skips the extra CORS pre-check request
-      const body = new FormData();
-      Object.entries(payload).forEach(([key, value]) => body.append(key, value));
-      const response = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body,
+      await sendToInbox({
+        subject: subject(),
+        fromName: form.name.trim(),
+        replyTo: form.reach.trim(),
+        fields: {
+          name: form.name.trim(),
+          "reply to": form.reach.trim(),
+          "needs help with": topics.length ? topics.join(", ") : "Not specified",
+          message: form.message.trim(),
+        },
       });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.success) throw new Error(result.message || "Send failed");
       setStatus("sent");
       setForm(EMPTY);
       setTopics([]);
@@ -164,7 +148,9 @@ function Contact() {
                 <p>
                   {bookingIsLink
                     ? "Pick a time that suits you. No preparation needed."
-                    : "Email me a couple of times that suit you and I'll send an invite."}
+                    : canSendDirectly
+                      ? "Tell me when suits you and I'll confirm a time. No preparation needed."
+                      : "Email me a couple of times that suit you and I'll send an invite."}
                 </p>
               </div>
               <a {...bookingLinkProps} className="btn btn--solid btn--sm way__btn">

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import MobileCta from "./components/MobileCta";
+import CallRequest from "./components/CallRequest";
 import Hero from "./sections/Hero.jsx";
 import Services from "./sections/Services.jsx";
 import Work from "./sections/Work.jsx";
@@ -56,6 +57,7 @@ function App() {
 
       <Footer links={HOME_LINKS} page="home" />
       <MobileCta />
+      <CallRequest />
     </>
   );
 }
