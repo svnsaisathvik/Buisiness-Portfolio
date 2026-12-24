@@ -1,0 +1,525 @@
+/* =========================================================
+   The scroll-along builder (lib/builder.js).
+   Everything here applies only in builder mode: html.builder-on,
+   set for desktop-sized windows without "reduce motion".
+   ========================================================= */
+
+/* crane steel and cables, readable on light and dark backgrounds */
+:root {
+  --builder-steel: #34484c;
+  --builder-cable: #1d2b2e;
+}
+
+[data-theme="dark"] {
+  --builder-steel: #7f9895;
+  --builder-cable: #b9cbc8;
+}
+
+/* ---------- overlay: the builder, his props, speech ---------- */
+.builder-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30; /* under the navbar */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.builder-props {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.builder-guy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 76px;
+  height: 114px;
+  transform-origin: 38px 114px;
+  filter: drop-shadow(0 6px 6px rgb(12 26 29 / 0.18));
+  transition: opacity 0.3s;
+}
+
+.builder-guy.is-away {
+  opacity: 0;
+}
+
+.builder-guy svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.builder-flame {
+  transform-origin: 14px 63px;
+  animation: builder-flicker 0.09s steps(2) infinite alternate;
+}
+
+@keyframes builder-flicker {
+  to {
+    transform: scaleY(0.72) scaleX(0.85);
+  }
+}
+
+.builder-sweat {
+  opacity: 0;
+}
+
+.builder-guy.is-back .builder-sweat {
+  opacity: 1;
+  animation: builder-drip 0.35s ease-in infinite;
+}
+
+@keyframes builder-drip {
+  to {
+    transform: translate(3px, 6px);
+    opacity: 0.2;
+  }
+}
+
+.builder-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #0c1a1d;
+  color: #fff;
+  font: 600 14px/1.3 var(--font-body);
+  white-space: nowrap;
+  opacity: 0;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.14),
+    0 10px 24px -10px rgb(0 0 0 / 0.4);
+}
+
+/* beside him in the hero, wrapped onto two lines so it stays clear of the photo */
+.builder-bubble.is-wrap {
+  max-width: 132px;
+  white-space: normal;
+  border-radius: 16px 16px 16px 4px;
+}
+
+.builder-bubble.to-left {
+  border-bottom-right-radius: 4px;
+  transform-origin: 100% 100%;
+}
+
+.builder-bubble.to-right {
+  border-bottom-left-radius: 4px;
+  transform-origin: 0 100%;
+}
+
+.builder-fx {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--warm);
+  text-shadow:
+    0 2px 0 var(--bg),
+    0 0 16px color-mix(in srgb, var(--bg) 90%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.builder-fx--thunk {
+  font-size: 44px;
+}
+
+.builder-fx--tak {
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.builder-puff {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d4ccbf;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- pinned blocks: the wrapper's ::after adds the scroll room ---------- */
+.builder-pin::after {
+  content: "";
+  display: block;
+  height: var(--pin-extra, 800px);
+}
+
+.builder-pin__sticky {
+  position: sticky;
+  top: var(--pin-top, calc(var(--nav-h) + 24px));
+}
+
+/* ---------- hero: the highlight is painted on ---------- */
+.builder-on .hero__mark {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  color: inherit;
+}
+
+.builder-on .hero__mark::before,
+.builder-on .hero__mark::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: inset(-2px calc((1 - var(--paint, 1)) * 100%) -2px 0);
+  pointer-events: none;
+}
+
+.builder-on .hero__mark::before {
+  content: "";
+  z-index: -1;
+  background: var(--sun);
+}
+
+/* the painted part of the text turns dark, like the normal highlight */
+.builder-on .hero__mark::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  padding: inherit;
+  color: #0c1a1d;
+  white-space: nowrap;
+}
+
+/* ---------- services: the crane stage ---------- */
+.services-scene {
+  position: relative;
+  height: calc(100vh + 3400px);
+}
+
+.services-scene__end {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 100vh);
+}
+
+.services-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.services-stage__inner {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 72px;
+}
+
+.services-intro--stage {
+  position: static;
+  padding-top: calc(var(--nav-h) + 9vh);
+}
+
+.services-yard {
+  position: relative;
+}
+
+.services--builder {
+  position: absolute;
+  left: 0;
+  right: 0;
+  gap: 20px;
+}
+
+.services--builder .service {
+  --pad: 22px 24px;
+  position: relative;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  transition:
+    box-shadow 0.45s var(--ease),
+    border-color 0.3s;
+}
+
+.services--builder .service:hover {
+  transform: none;
+}
+
+.services--builder .service.is-placed:hover {
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--c) 35%, var(--line));
+}
+
+.services--builder .service__title {
+  margin-top: 14px;
+  font-size: 24px;
+}
+
+.services--builder .service__text {
+  font-size: 14px;
+}
+
+.services--builder .service__example {
+  padding-top: 14px;
+}
+
+.builder-nail {
+  position: absolute;
+  top: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c9d3d1, #6b7b7e);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+  transform: scale(0);
+  transition: transform 0.18s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.builder-nail--l {
+  left: 12px;
+}
+
+.builder-nail--r {
+  right: 12px;
+}
+
+.builder-nail.is-in {
+  transform: scale(1);
+}
+
+.services-rig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.services-floor {
+  position: absolute;
+  height: 14px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(-45deg, var(--sun) 0 14px, #1d2b2e 14px 28px);
+}
+
+.services-ground {
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  bottom: 0;
+  background: color-mix(in srgb, var(--brand) 9%, var(--bg));
+}
+
+/* ---------- work: torch on the leaf, plug in the chart ---------- */
+.builder-on .case-grid--builder {
+  margin-top: 0;
+}
+
+.builder-on .work-pin {
+  --pin-top: calc(var(--nav-h) + 160px);
+  --pin-extra: 900px;
+  margin-top: 130px;
+}
+
+.builder-on .case-card {
+  position: relative;
+}
+
+.builder-prop {
+  display: none;
+}
+
+.builder-on .builder-prop {
+  display: block;
+  position: absolute;
+  bottom: 100%;
+}
+
+/* the chart's data server and its power socket sit on the card's top edge */
+.builder-on .builder-server {
+  left: 28px;
+  width: 34px;
+  height: 44px;
+  border-radius: 17px / 8px;
+  background: var(--blue);
+  box-shadow:
+    inset 0 -10px 0 rgb(0 0 0 / 0.12),
+    inset 0 8px 0 rgb(255 255 255 / 0.25);
+}
+
+.builder-on .builder-server::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.6);
+}
+
+.builder-on .builder-socket {
+  right: 30px;
+  width: 30px;
+  height: 66px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--sun);
+  border: 2px solid #1d2b2e;
+}
+
+.builder-on .builder-socket::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 9px;
+  width: 8px;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: #1d2b2e;
+}
+
+.builder-on .builder-socket::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #b3412a;
+  border: 2px solid #1d2b2e;
+}
+
+.builder-on .builder-socket.is-on::after {
+  background: var(--ok);
+  box-shadow: 0 0 12px var(--ok);
+}
+
+/* chart bars wait for the power */
+.builder-on .wv-chart.is-in .wv-chart__bar {
+  width: 0;
+}
+
+.builder-on .wv-chart.is-powered .wv-chart__bar {
+  width: var(--w);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+.builder-on .wv-chart.is-powered li.is-best .wv-chart__bar {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+.builder-on .wv-chart .wv-chart__value {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.builder-on .wv-chart.is-powered .wv-chart__value {
+  opacity: 1;
+  transition-delay: calc(0.6s + var(--i, 0) * 120ms);
+}
+
+/* the leaf is in the dark until the torch is on it */
+.builder-on .wv-leaf__frame {
+  transition:
+    filter 0.4s,
+    opacity 0.4s;
+}
+
+.builder-on .wv-leaf:not(.is-lit) .wv-leaf__frame {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.builder-on .wv-leaf:not(.is-scanning) .wv-leaf__scan {
+  visibility: hidden;
+}
+
+.builder-on .wv-leaf .wv-row i {
+  transition: background-size 0.9s var(--ease);
+}
+
+.builder-on .wv-leaf:not(.is-found) .wv-row i {
+  background-size: 0 100%;
+}
+
+/* ---------- process: he kicks each step on ---------- */
+.builder-on .process {
+  overflow: clip; /* hidden would stop the pinned steps from sticking */
+}
+
+.builder-on .process-pin {
+  --pin-top: calc(var(--nav-h) + max(16px, (100vh - var(--nav-h) - 620px) / 2));
+  --pin-extra: 800px;
+}
+
+/* the dashed road runs along the bottom of the icons */
+.builder-on .steps::before {
+  top: 64px;
+}
+
+.builder-on .step__icon {
+  transition:
+    transform 0.5s var(--ease),
+    background-color 0.3s,
+    color 0.3s,
+    opacity 0.3s,
+    border-color 0.3s;
+}
+
+.builder-on .step__icon:not(.is-on) {
+  opacity: 0.5;
+  color: var(--ink-faint);
+  border-style: dashed;
+}
+
+.builder-on .step__icon.is-on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+  animation: builder-pop 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes builder-pop {
+  30% {
+    transform: translateY(-16px) scale(1.15) rotate(-12deg);
+  }
+}
+
+/* ---------- about: room for him beside the number blocks ---------- */
+.builder-on .about-pin {
+  --pin-extra: 800px;
+}
+
+.builder-on .about {
+  gap: 130px;
+}
+
+.builder-on .about__stat {
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+/* ---------- contact: he points at Send ---------- */
+.builder-on .contact__submit .btn.is-pointed {
+  animation: builder-ring 1.2s ease-out infinite;
+}
+
+@keyframes builder-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 16px color-mix(in srgb, var(--brand) 0%, transparent);
+  }
+}

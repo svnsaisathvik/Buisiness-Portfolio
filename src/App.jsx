@@ -3,6 +3,8 @@ import "./App.css";
 import Navbar from "./components/Navbar";
 import MobileCta from "./components/MobileCta";
 import CallRequest from "./components/CallRequest";
+import Builder from "./components/Builder";
+import "./components/Builder.css";
 import Hero from "./sections/Hero.jsx";
 import Services from "./sections/Services.jsx";
 import Work from "./sections/Work.jsx";
@@ -15,6 +17,7 @@ import Footer from "./sections/Footer.jsx";
 import { HOME_LINKS } from "./data/navLinks";
 import useTheme from "./hooks/useTheme";
 import useHashScroll from "./hooks/useHashScroll";
+import useBuilderMode from "./hooks/useBuilderMode";
 import { destroySmoothScroll, initSmoothScroll } from "./lib/smoothScroll";
 import { ArrowRight } from "./components/Icons";
 
@@ -22,6 +25,8 @@ import { ArrowRight } from "./components/Icons";
 // Recruiters and researchers get /research/ (ResearchApp.jsx).
 function App() {
   const [theme, toggleTheme] = useTheme();
+  // desktop: a little builder assembles each section as you scroll (lib/builder.js)
+  const builder = useBuilderMode();
 
   useEffect(() => {
     initSmoothScroll();
@@ -46,10 +51,10 @@ function App() {
 
       <main id="main">
         <Hero />
-        <Services />
-        <Work />
-        <Process />
-        <About />
+        <Services builder={builder} />
+        <Work builder={builder} />
+        <Process builder={builder} />
+        <About builder={builder} />
         <Testimonials />
         <Faq />
         <Contact />
@@ -58,6 +63,7 @@ function App() {
       <Footer links={HOME_LINKS} page="home" />
       <MobileCta />
       <CallRequest />
+      {builder && <Builder key="builder" />}
     </>
   );
 }

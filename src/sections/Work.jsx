@@ -74,6 +74,13 @@ function CaseCard({ item, index }) {
       className="case-card"
       style={{ "--c": `var(--${item.color})`, "--rc": `var(--${item.resultColor})` }}
     >
+      {item.visual.type === "chart" && (
+        // the builder plugs this chart in (desktop builder mode only, see lib/builder.js)
+        <>
+          <span className="builder-prop builder-server" aria-hidden="true" />
+          <span className="builder-prop builder-socket" aria-hidden="true" />
+        </>
+      )}
       <div className="case-card__main">
         <div className="case__top">
           <span className="case-card__category">{item.category}</span>
@@ -113,8 +120,18 @@ function CaseCard({ item, index }) {
   );
 }
 
-function Work() {
+function Work({ builder = false }) {
   const [featured, ...rest] = work;
+
+  const cases = (
+    <div className={`case-grid ${builder ? "case-grid--builder" : ""}`.trim()}>
+      {rest.map((item, i) => (
+        <Reveal key={item.id} className="case-grid__cell" delay={i * 110}>
+          <CaseCard item={item} index={i + 1} />
+        </Reveal>
+      ))}
+    </div>
+  );
 
   return (
     <section id="work" className="section">
@@ -137,13 +154,14 @@ function Work() {
 
         <FeaturedCase item={featured} />
 
-        <div className="case-grid">
-          {rest.map((item, i) => (
-            <Reveal key={item.id} className="case-grid__cell" delay={i * 110}>
-              <CaseCard item={item} index={i + 1} />
-            </Reveal>
-          ))}
-        </div>
+        {builder ? (
+          // pinned while the builder lights up the leaf and plugs in the chart
+          <div className="builder-pin work-pin" data-builder="work">
+            <div className="builder-pin__sticky">{cases}</div>
+          </div>
+        ) : (
+          cases
+        )}
 
         <Reveal className="work__more">
           <p>

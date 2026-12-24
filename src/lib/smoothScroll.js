@@ -39,8 +39,13 @@ function pageTop(el) {
 
 // Smoothly scroll to a section id ("top" scrolls to the very top).
 export function scrollToId(id) {
-  const target = id === "top" ? null : document.getElementById(id);
+  let target = id === "top" ? null : document.getElementById(id);
   if (id !== "top" && !target) return;
+
+  // a card inside the builder's crane scene: go to the end of the scene, where it's built
+  const scene = target?.closest("[data-builder-end]");
+  if (scene && scene !== target)
+    target = document.getElementById(scene.dataset.builderEnd) ?? target;
 
   // whole sections have their own top padding; smaller targets (a card, a case
   // study) need room so they don't end up under the fixed navbar

@@ -30,7 +30,10 @@ function Hero() {
           </p>
 
           <h1 className="display hero__title hero__in" style={{ "--d": "80ms" }}>
-            Websites, data tools &amp; AI <span className="hero__mark">for your business.</span>
+            Websites, data tools &amp; AI{" "}
+            <span className="hero__mark" data-text="for your business.">
+              for your business.
+            </span>
           </h1>
 
           <p className="lede hero__lede hero__in" style={{ "--d": "160ms" }}>
