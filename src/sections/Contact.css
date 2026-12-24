@@ -135,6 +135,7 @@
 }
 
 .contact__form {
+  position: relative;
   display: grid;
   gap: 18px;
 }
@@ -256,6 +257,34 @@
 .contact__note svg {
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+.contact__note.is-ok {
+  color: var(--ok);
+}
+
+.contact__note.is-error {
+  color: var(--warm);
+}
+
+.contact__note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* honeypot field: kept in the form for bots, invisible to people */
+.contact__honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact__submit .btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 @media (max-width: 960px) {
