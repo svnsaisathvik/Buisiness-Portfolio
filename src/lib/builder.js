@@ -77,10 +77,13 @@ const OVERLAY_HTML = `
 
 /* ------------------------------------------------------------------ engine */
 
-export function startBuilder() {
+// lite: phones, tablets and small windows. A smaller builder who hops between a few
+// spots (no pinned scenes, no layout changes) instead of the full desktop scenes.
+export function startBuilder({ lite = false } = {}) {
   const html = document.documentElement;
+  const S = lite ? 0.56 : 1; // his size
   const overlay = document.createElement("div");
-  overlay.className = "builder-overlay";
+  overlay.className = lite ? "builder-overlay builder-overlay--lite" : "builder-overlay";
   overlay.setAttribute("aria-hidden", "true");
   overlay.innerHTML = OVERLAY_HTML;
   document.body.append(overlay);
@@ -134,12 +137,12 @@ export function startBuilder() {
     fx: [],
     ...o,
   });
-  // the drawing is a 60×90 viewBox shown at 76×114, feet at (38, 114)
-  const shoulder = (P) => ({ x: P.x + 7.6 * P.face, y: P.y + P.tuck * 7 - 63.3 });
+  // the drawing is a 60×90 viewBox shown at 76×114 (× S), feet at (38, 114)
+  const shoulder = (P) => ({ x: P.x + 7.6 * S * P.face, y: P.y + (P.tuck * 7 - 63.3) * S });
   const handAt = (P, ang = P.armF, ext = 0) => {
     const s = shoulder(P),
       r = (ang * Math.PI) / 180,
-      len = 22.8 + ext;
+      len = 22.8 * S + ext;
     return { x: s.x - P.face * Math.sin(r) * len, y: s.y + Math.cos(r) * len };
   };
   const aim = (P, t) => {
@@ -151,7 +154,7 @@ export function startBuilder() {
   let hiddenByForm = false;
   function drawGuy(P) {
     guy.classList.toggle("is-away", hiddenByForm && P.act === "contact");
-    guy.style.transform = `translate(${P.x - 38}px, ${P.y - 114 + P.tuck * 7}px) rotate(${P.lean}deg) scaleX(${P.face})`;
+    guy.style.transform = `translate(${P.x - 38 * S}px, ${P.y + (P.tuck * 7 - 114) * S}px) rotate(${P.lean}deg) scaleX(${P.face})`;
     G.legF.style.transform = `rotate(${P.legF}deg)`;
     G.legB.style.transform = `rotate(${P.legB}deg)`;
     G.armF.style.transform = `rotate(${P.armF}deg)`;
@@ -174,10 +177,10 @@ export function startBuilder() {
     const w = bubble.offsetWidth,
       h = bubble.offsetHeight;
     let bx = (left ? P.x + 6 - w : P.x - 6) + (s.dx || 0),
-      by = P.y - 122 - h;
+      by = P.y - 122 * S - h;
     if (s.side === "beside") {
-      bx = P.x + 34;
-      by = P.y - 96;
+      bx = P.x + 34 * S;
+      by = P.y - 96 * S;
     }
     bubble.style.opacity = s.o;
     bubble.style.transform = `translate(${bx}px, ${by}px) scale(${0.7 + 0.3 * ease(s.o)})`;
@@ -190,7 +193,7 @@ export function startBuilder() {
         return;
       }
       if (el.textContent !== f.text) el.textContent = f.text;
-      el.style.fontSize = `${f.size || 22}px`;
+      el.style.fontSize = `${(f.size || 22) * (lite ? 0.72 : 1)}px`;
       el.style.color = f.color || "";
       el.style.opacity = f.o ?? 1;
       el.style.transform = `translate(${f.x}px, ${f.y}px) rotate(${f.rot ?? -6}deg)`;
@@ -215,6 +218,7 @@ export function startBuilder() {
         const band = { l: r.left, r: r.right, t: r.top, b: r.bottom };
         const push = ease(span(it, 0.24, 0.84));
         const rollerX = lerp(band.l + 10, band.r - 10, push);
+        if (lite) return heroLite(it, band, push, now);
         const painted = it >= 0.84 ? 1 : push > 0 ? (rollerX - band.l) / (band.r - band.l) : 0;
         mark.style.setProperty("--paint", painted.toFixed(4));
 
@@ -276,10 +280,58 @@ export function startBuilder() {
     };
   })();
 
+  // lite hero: too narrow to stand beside the headline, so he walks along the top of
+  // the highlight with the roller hanging down in front of him
+  function heroLite(it, band, push, now) {
+    const rollerX = lerp(band.l + 30, band.r - 6, push);
+    const painted = it >= 0.84 ? 1 : push > 0 ? (rollerX - band.l) / (band.r - band.l) : 0;
+    q(".hero__mark")?.style.setProperty("--paint", painted.toFixed(4));
+    const P = pose({ x: band.l + 14, y: band.t, armF: -20 });
+    if (it < 0.2) {
+      P.y = lerp(-90, band.t, easeIn(span(it, 0.02, 0.2)));
+      P.armF = -160;
+      P.armB = 160;
+      P.tuck = 0.5;
+    } else if (it < 0.84) {
+      P.x = it < 0.24 ? band.l + 14 : rollerX - 16;
+      const sw = it < 0.24 ? 0 : Math.sin(P.x / 6);
+      P.legF = sw * 28;
+      P.legB = -sw * 28;
+      P.armF = -40;
+      P.armB = -30;
+    } else {
+      // rests at the end of the highlight, beside it if there's room, else on top
+      const room = window.innerWidth - band.r > 60;
+      const t = ease(span(it, 0.86, 0.95));
+      P.x = lerp(band.r - 10, room ? band.r + 26 : band.r - 22, t);
+      P.y = room ? lerp(band.t, band.b, t) : band.t;
+      if (it >= 0.95) {
+        P.face = -1;
+        P.armF = -150 + Math.sin(now / 140) * 16;
+      }
+    }
+    const ro = it < 0.2 ? span(it, 0.1, 0.2) : 1 - span(it, 0.86, 0.93);
+    roller.style.opacity = ro;
+    const bodyX = it < 0.24 ? band.l + 30 : rollerX;
+    rollerBody.setAttribute("width", 12);
+    rollerBody.setAttribute("rx", 6);
+    rollerBody.setAttribute("x", bodyX - 6);
+    rollerBody.setAttribute("y", band.t + 2);
+    rollerBody.setAttribute("height", Math.max(0, band.b - band.t - 4));
+    const hand = handAt(P);
+    rollerHandle.setAttribute(
+      "d",
+      it >= 0.2 && it < 0.86
+        ? `M${hand.x} ${hand.y} L${bodyX} ${hand.y} L${bodyX} ${band.t + 2}`
+        : `M${bodyX} ${band.t + 2} L${bodyX} ${band.t - 16}`,
+    );
+    return P;
+  }
+
   /* ================= SERVICES: crane + hammer ================= */
   const Services = (() => {
     const scene = q('[data-builder="services"]');
-    if (!scene) return null;
+    if (!scene || lite) return null;
     const stage = q(".services-stage", scene),
       yard = q(".services-yard", scene),
       grid = q(".services--builder", scene);
@@ -555,7 +607,7 @@ export function startBuilder() {
 
   /* ================= WORK: torch on the leaf, plug in the chart ================= */
   const Work = (() => {
-    const pin = q('[data-builder="work"]');
+    const pin = !lite && q('[data-builder="work"]');
     const leafCard = q("#work-crop-disease"),
       chartCard = q("#work-nasa-logs");
     if (!pin || !leafCard || !chartCard) return null;
@@ -711,7 +763,7 @@ export function startBuilder() {
 
   /* ================= PROCESS: sprints and kicks each step on ================= */
   const Process = (() => {
-    const pin = q('[data-builder="process"]');
+    const pin = !lite && q('[data-builder="process"]');
     const steps = pin && q(".steps", pin);
     if (!steps) return null;
     const icons = [...steps.querySelectorAll(".step__icon")];
@@ -762,7 +814,7 @@ export function startBuilder() {
 
   /* ================= ABOUT: throws the number blocks into place ================= */
   const About = (() => {
-    const pin = q('[data-builder="about"]');
+    const pin = !lite && q('[data-builder="about"]');
     const stats = pin && q(".about__stats", pin);
     if (!stats) return null;
     const boxes = [...stats.children];
@@ -887,14 +939,7 @@ export function startBuilder() {
   const Contact = (() => {
     const form = q(".contact__form");
     const send = form && q('button[type="submit"]', form);
-    if (!send) return null;
-    const onFocus = () => (hiddenByForm = true);
-    const onBlur = () =>
-      (hiddenByForm =
-        form.contains(document.activeElement) && document.activeElement !== document.body);
-    form.addEventListener("focusin", onFocus);
-    form.addEventListener("focusout", () => setTimeout(onBlur, 0));
-    cleanups.push(() => form.removeEventListener("focusin", onFocus));
+    if (!send || lite) return null;
 
     function update(p, active) {
       const fr = rect(form),
@@ -945,8 +990,229 @@ export function startBuilder() {
     };
   })();
 
+  /* ================= lite (phones, tablets): short stops ================= */
+  // He lands on a spot (a card corner, an icon) as it passes the middle of the
+  // screen, does one small job there, then hops or jets to the next spot.
+  // dwell(P, d, i, active) poses him at stop i (d: 0 → 1 while he's there);
+  // state(i, d) sets the page's classes for stop i (d = 1 once he's done there).
+  function stopsAct({ name, els, point, dwell = () => {}, state = () => {}, reset }) {
+    let list = [];
+    return {
+      name,
+      range: [0, 0],
+      measure() {
+        list = els();
+        const vh = window.innerHeight;
+        if (!list.length) return (this.range = [-1e9, -1e9 + 1]);
+        this.range = [docTop(list[0]) - 0.62 * vh, docTop(list[list.length - 1]) - 0.38 * vh];
+      },
+      update(p, active, now) {
+        const n = list.length;
+        if (!n) return pose();
+        const u = p * (n - 0.45),
+          k = Math.min(n - 1, Math.floor(u)),
+          f = u - k;
+        list.forEach((el, i) => state(i, i < k ? 1 : i > k ? 0 : clamp(f / 0.55), el));
+        const at = (i) => point(rect(list[i]));
+        const face = (pt) => (pt.x > window.innerWidth / 2 ? -1 : 1);
+        if (f < 0.55 || k === n - 1) {
+          const pt = at(k);
+          const P = pose({ x: pt.x, y: pt.y, face: face(pt) });
+          dwell(P, clamp(f / 0.55), k, active, now, list[k]);
+          return P;
+        }
+        // on to the next stop: a hop, or the jetpack for a longer drop
+        const t = (f - 0.55) / 0.45,
+          A = at(k),
+          B = at(k + 1);
+        const far = Math.abs(B.y - A.y) > 120;
+        const peak = Math.min(A.y, B.y) - (far ? 20 : 40);
+        const P = pose({
+          x: lerp(A.x, B.x, ease(t)),
+          y: (1 - t) * (1 - t) * A.y + 2 * (1 - t) * t * peak + t * t * B.y,
+          face: Math.sign(B.x - A.x) || face(A),
+          tuck: 0.5 * bump(t),
+          jet: far ? bump(t) : 0,
+          legF: -30 * bump(t),
+          legB: 20 * bump(t),
+          armF: -110,
+          armB: 40,
+        });
+        return P;
+      },
+      reset() {
+        list.forEach((el, i) => state(i, 0, el));
+        reset?.();
+      },
+    };
+  }
+
+  const hammerSwing = (t) => {
+    const u = (t * 2) % 1;
+    return u < 0.6 ? lerp(-150, 20, Math.pow(u / 0.6, 2)) : lerp(20, -150, (u - 0.6) / 0.4);
+  };
+  const tapFx = (t, x, y) =>
+    (t > 0.3 && t < 0.42) || (t > 0.8 && t < 0.92)
+      ? [{ text: "tak!", x, y, size: 20, color: "var(--ink)" }]
+      : [];
+
+  const liteActs = !lite
+    ? []
+    : [
+        // services: a couple of hammer taps on each card's corner
+        stopsAct({
+          name: "services",
+          els: () => [...document.querySelectorAll("#services .service")],
+          point: (r) => ({ x: r.right - 30, y: r.top }),
+          dwell(P, d, i, active, now, el) {
+            P.face = 1;
+            P.tool = "hammer";
+            const t = span(d, 0.2, 0.75);
+            if (t > 0 && t < 1) {
+              P.armF = hammerSwing(t);
+              if (active) P.fx = tapFx(t, rect(el).right - 34, rect(el).top - 30);
+            }
+          },
+        }),
+        // the crop-disease card: torch on the leaf
+        stopsAct({
+          name: "work",
+          els: () => [q("#work-crop-disease")].filter(Boolean),
+          point: (r) => ({ x: r.left + 30, y: r.top }),
+          dwell(P, d, i, active, now, el) {
+            const frame = q(".wv-leaf__frame", el);
+            if (!frame || d < 0.08) return;
+            const target = center(rect(frame));
+            P.face = 1;
+            P.tool = "torch";
+            P.armF = lerp(-20, aim(P, target), ease(span(d, 0.08, 0.25)));
+            const o = active ? span(d, 0.2, 0.3) : 0;
+            cone.style.opacity = o;
+            if (o > 0) {
+              const tip = handAt(P, P.armF, 8);
+              const dx = target.x - tip.x,
+                dy = target.y - tip.y,
+                len = Math.hypot(dx, dy) || 1;
+              const nx = -dy / len,
+                ny = dx / len,
+                fx = target.x + dx * 0.2,
+                fy = target.y + dy * 0.2;
+              cone.setAttribute(
+                "points",
+                `${tip.x},${tip.y} ${fx + nx * 54},${fy + ny * 54} ${fx - nx * 54},${fy - ny * 54}`,
+              );
+            }
+          },
+          state(i, d, el) {
+            const leaf = q(".wv-leaf", el);
+            leaf?.classList.toggle("is-lit", d >= 0.3);
+            leaf?.classList.toggle("is-scanning", d >= 0.35);
+            leaf?.classList.toggle("is-found", d >= 0.55);
+          },
+        }),
+        // the benchmark card: a tap powers up the chart
+        stopsAct({
+          name: "chart",
+          els: () => [q("#work-nasa-logs")].filter(Boolean),
+          point: (r) => ({ x: r.right - 30, y: r.top }),
+          dwell(P, d, i, active, now, el) {
+            P.face = 1;
+            P.tool = "hammer";
+            const t = span(d, 0.15, 0.5);
+            if (t > 0 && t < 1) {
+              P.armF = hammerSwing(t);
+              if (active) P.fx = tapFx(t, rect(el).right - 34, rect(el).top - 30);
+            }
+            if (active && d >= 0.5 && d < 0.7)
+              P.fx = [
+                {
+                  text: "bzzt!",
+                  x: rect(el).right - 80,
+                  y: rect(el).top - 44,
+                  size: 24,
+                  color: "#2f80ed",
+                },
+              ];
+            if (d >= 0.75 && d < 0.95) {
+              P.tool = "none";
+              P.armF = -160;
+              P.armB = 160;
+            }
+          },
+          state(i, d, el) {
+            q(".wv-chart", el)?.classList.toggle("is-powered", d >= 0.5);
+          },
+        }),
+        // how it works: he hops from icon to icon and each one switches on
+        stopsAct({
+          name: "process",
+          els: () => [...document.querySelectorAll("#process .step__icon")],
+          point: (r) => ({ x: r.left + r.width / 2, y: r.top }),
+          dwell(P, d, i, active, now, el) {
+            P.face = 1;
+            P.tuck = 0.4 * bump(span(d, 0, 0.2));
+            if (d >= 0.3) P.armF = -150;
+            if (active && d > 0.05 && d < 0.35)
+              P.fx = [
+                {
+                  text: "pop!",
+                  x: rect(el).left - 2,
+                  y: rect(el).top - 30,
+                  size: 22,
+                  color: "#ffd166",
+                },
+              ];
+          },
+          state(i, d, el) {
+            el.classList.toggle("is-on", d >= 0.05);
+          },
+        }),
+        // let's talk: waits on the form's corner
+        stopsAct({
+          name: "contact",
+          els: () => [q(".contact__card")].filter(Boolean),
+          point: (r) => ({ x: r.right - 28, y: r.top }),
+          dwell(P, d, i, active, now) {
+            P.face = -1;
+            if (d > 0.1 && d < 0.45) {
+              const c = Math.sin(d * 90);
+              P.armF = -78 + c * 22;
+              P.armB = -78 - c * 22;
+            } else if (d >= 0.45) {
+              P.armF = -150 + Math.sin(now / 140) * 14;
+              if (active) P.say = { text: "Your turn!", o: span(d, 0.5, 0.7), side: "left" };
+            }
+          },
+          state(i, d) {
+            q('.contact__form button[type="submit"]')?.classList.toggle("is-pointed", d >= 0.5);
+          },
+        }),
+      ];
+
+  // he steps aside while someone is typing in the contact form
+  const form = q(".contact__form");
+  if (form) {
+    const onFocus = () => {
+      hiddenByForm = true;
+      wake(600);
+    };
+    const onBlur = () =>
+      setTimeout(() => {
+        hiddenByForm = form.contains(document.activeElement);
+        wake(600);
+      }, 0);
+    form.addEventListener("focusin", onFocus);
+    form.addEventListener("focusout", onBlur);
+    cleanups.push(() => {
+      form.removeEventListener("focusin", onFocus);
+      form.removeEventListener("focusout", onBlur);
+    });
+  }
+
   /* ================= director ================= */
-  const acts = [Hero, Services, Work, Process, About, Contact].filter(Boolean);
+  const acts = lite
+    ? [Hero, ...liteActs].filter(Boolean)
+    : [Hero, Services, Work, Process, About, Contact].filter(Boolean);
 
   function measure() {
     acts.forEach((a) => a.measure());
@@ -964,7 +1230,7 @@ export function startBuilder() {
     let x, face;
     if (long) {
       // a long way to go: wait in the right-hand margin instead of over the text
-      const gx = window.innerWidth - 50;
+      const gx = window.innerWidth - (lite ? 16 : 50);
       x =
         t < 0.2
           ? lerp(A.x, gx, ease(t / 0.2))
@@ -977,7 +1243,7 @@ export function startBuilder() {
       face = Math.sign(B.x - A.x) || 1;
     }
     // y uses t, not e: both ends move with the page, so this keeps him on screen
-    const y = lerp(A.y, B.y, t) - 90 * bump(t) - Math.sin(now / 260) * 4 * jet;
+    const y = lerp(A.y, B.y, t) - 90 * S * bump(t) - Math.sin(now / 260) * 4 * S * jet;
     const dir = long && t >= 0.2 && t <= 0.8 ? 0 : face;
     return pose({
       x,
@@ -1027,11 +1293,17 @@ export function startBuilder() {
     drawFx(P.fx);
   }
 
-  let raf = 0;
+  // the loop sleeps when nothing is moving: it wakes on scroll, resize and focus
+  let raf = 0,
+    awakeUntil = 0;
   const loop = (now) => {
     frame(now);
-    raf = requestAnimationFrame(loop);
+    raf = now < awakeUntil ? requestAnimationFrame(loop) : 0;
   };
+  function wake(ms = 900) {
+    awakeUntil = Math.max(awakeUntil, performance.now() + ms);
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
 
   // scrolling back up: he sweats
   let lastY = window.scrollY,
@@ -1043,12 +1315,16 @@ export function startBuilder() {
       backTimer = setTimeout(() => guy.classList.remove("is-back"), 260);
     }
     lastY = window.scrollY;
+    wake();
   };
 
   let measureQueued = 0;
   const remeasure = () => {
     cancelAnimationFrame(measureQueued);
-    measureQueued = requestAnimationFrame(measure);
+    measureQueued = requestAnimationFrame(() => {
+      measure();
+      wake(300);
+    });
   };
   const observer = new ResizeObserver(remeasure);
   observer.observe(document.body);
@@ -1057,7 +1333,7 @@ export function startBuilder() {
   document.fonts?.ready.then(remeasure);
 
   measure();
-  raf = requestAnimationFrame(loop);
+  wake(6000); // the hero intro, plus a few seconds of waving
   // read by the screenshot tests: each act's scroll range
   window.__builderRanges = () => acts.map((act) => [act.name, ...act.range]);
 

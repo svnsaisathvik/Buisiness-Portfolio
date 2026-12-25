@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { startBuilder } from "../lib/builder";
 
-// Mounts the scroll-along builder (lib/builder.js). Rendered only in builder mode;
-// its styles live in Builder.css, imported by App so the section layouts match.
-function Builder() {
-  useEffect(() => startBuilder(), []);
+// Mounts the scroll-along builder (lib/builder.js): the full desktop scenes, or the
+// smaller "lite" version for phones and tablets. Styles live in Builder.css.
+function Builder({ lite = false }) {
+  useEffect(() => startBuilder({ lite }), [lite]);
   return null;
 }
 

@@ -1,7 +1,8 @@
 /* =========================================================
    The scroll-along builder (lib/builder.js).
-   Everything here applies only in builder mode: html.builder-on,
-   set for desktop-sized windows without "reduce motion".
+   html.builder-on: the builder is running (desktop "full" or phone/tablet "lite").
+   html.builder-full: the desktop scenes, which also change some layouts.
+   Neither is set for visitors who asked for reduced motion.
    ========================================================= */
 
 /* crane steel and cables, readable on light and dark backgrounds */
@@ -51,6 +52,20 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+/* phones and tablets: a smaller builder and bubble */
+.builder-overlay--lite .builder-guy {
+  width: 42.56px;
+  height: 63.84px;
+  transform-origin: 21.28px 63.84px;
+  filter: drop-shadow(0 3px 3px rgb(12 26 29 / 0.2));
+}
+
+.builder-overlay--lite .builder-bubble {
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
 }
 
 .builder-flame {
@@ -338,7 +353,7 @@
   display: none;
 }
 
-.builder-on .builder-prop {
+.builder-full .builder-prop {
   display: block;
   position: absolute;
   bottom: 100%;
@@ -454,7 +469,7 @@
 }
 
 /* ---------- process: he kicks each step on ---------- */
-.builder-on .process {
+.builder-full .process {
   overflow: clip; /* hidden would stop the pinned steps from sticking */
 }
 
@@ -464,7 +479,7 @@
 }
 
 /* the dashed road runs along the bottom of the icons */
-.builder-on .steps::before {
+.builder-full .steps::before {
   top: 64px;
 }
 
@@ -501,7 +516,7 @@
   --pin-extra: 800px;
 }
 
-.builder-on .about {
+.builder-full .about {
   gap: 130px;
 }
 

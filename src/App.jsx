@@ -25,8 +25,10 @@ import { ArrowRight } from "./components/Icons";
 // Recruiters and researchers get /research/ (ResearchApp.jsx).
 function App() {
   const [theme, toggleTheme] = useTheme();
-  // desktop: a little builder assembles each section as you scroll (lib/builder.js)
-  const builder = useBuilderMode();
+  // a little builder assembles each section as you scroll (lib/builder.js):
+  // the full scenes on desktop, a smaller "lite" version on phones and tablets
+  const builderMode = useBuilderMode();
+  const builder = builderMode === "full";
 
   useEffect(() => {
     initSmoothScroll();
@@ -63,7 +65,7 @@ function App() {
       <Footer links={HOME_LINKS} page="home" />
       <MobileCta />
       <CallRequest />
-      {builder && <Builder key="builder" />}
+      {builderMode !== "off" && <Builder key={builderMode} lite={builderMode === "lite"} />}
     </>
   );
 }
