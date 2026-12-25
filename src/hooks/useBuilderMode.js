@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 // The scroll-along builder (lib/builder.js) comes in two sizes:
 // "full"  desktop-sized window with a mouse: pinned scenes, crane and all
@@ -17,15 +17,18 @@ const currentMode = () =>
       ? "lite"
       : "off";
 
-export default function useBuilderMode() {
-  const [mode, setMode] = useState(currentMode);
+function subscribe(update) {
+  const queries = [FULL_QUERY, MOTION_QUERY].map((query) => window.matchMedia(query));
+  queries.forEach((media) => media.addEventListener("change", update));
+  return () => queries.forEach((media) => media.removeEventListener("change", update));
+}
 
-  useEffect(() => {
-    const queries = [FULL_QUERY, MOTION_QUERY].map((query) => window.matchMedia(query));
-    const update = () => setMode(currentMode());
-    queries.forEach((media) => media.addEventListener("change", update));
-    return () => queries.forEach((media) => media.removeEventListener("change", update));
-  }, []);
+// The pre-rendered HTML (scripts/prerender.mjs) is the plain layout, so hydration starts
+// from "off" and switches to this device's mode straight after.
+const serverMode = () => "off";
+
+export default function useBuilderMode() {
+  const mode = useSyncExternalStore(subscribe, currentMode, serverMode);
 
   useEffect(() => {
     const root = document.documentElement.classList;

@@ -17,7 +17,9 @@ const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 function CountUp({ value, duration = 1600, className = "" }) {
   const parsed = parse(value);
   const [ref, inView] = useInView({ threshold: 0.4 });
-  const [current, setCurrent] = useState(0);
+  // start at the real value, so the pre-rendered HTML (and anyone without JS) reads it;
+  // the count-up from 0 starts when it scrolls into view
+  const [current, setCurrent] = useState(parsed ? parsed.number : 0);
 
   useEffect(() => {
     if (!inView || !parsed) return;
