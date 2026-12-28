@@ -125,7 +125,8 @@ function Footer({ links, page = "home" }) {
         </div>
 
         <div className="footer__bottom">
-          <p>
+          {/* the page is pre-rendered at build time, so the year may change after a rebuild */}
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {profile.name}. Made in {profile.location}.
           </p>
           <a href="#top" className="pill" onClick={(e) => go(e, "top")}>

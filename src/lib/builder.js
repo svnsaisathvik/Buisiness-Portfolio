@@ -152,8 +152,15 @@ export function startBuilder({ lite = false } = {}) {
   const center = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
 
   let hiddenByForm = false;
+  // typing in the contact form, with the form on screen (he could be in the contact
+  // scene, the footer scene or flying between them)
+  const away = () => {
+    if (!hiddenByForm) return false;
+    const r = rect(q(".contact__form"));
+    return r.bottom > 0 && r.top < window.innerHeight;
+  };
   function drawGuy(P) {
-    guy.classList.toggle("is-away", hiddenByForm && P.act === "contact");
+    guy.classList.toggle("is-away", away());
     guy.style.transform = `translate(${P.x - 38 * S}px, ${P.y + (P.tuck * 7 - 114) * S}px) rotate(${P.lean}deg) scaleX(${P.face})`;
     G.legF.style.transform = `rotate(${P.legF}deg)`;
     G.legB.style.transform = `rotate(${P.legB}deg)`;
@@ -165,7 +172,7 @@ export function startBuilder({ lite = false } = {}) {
   }
   function drawSay(P) {
     const s = P.say;
-    if (!s || s.o <= 0 || (hiddenByForm && P.act === "contact")) {
+    if (!s || s.o <= 0 || away()) {
       bubble.style.opacity = 0;
       return;
     }
@@ -1189,16 +1196,56 @@ export function startBuilder({ lite = false } = {}) {
         }),
       ];
 
-  // he steps aside while someone is typing in the contact form
+  /* ================= footer: he sees you off ================= */
+  // Past the contact form the form scrolls off the top, and he would go with it. So for
+  // the last stretch of the page he hops down onto the line above "Back to top" and waves.
+  const Footer = (() => {
+    const line = q(".footer__bottom");
+    if (!line) return null;
+    return {
+      name: "footer",
+      range: [0, 0],
+      measure() {
+        const vh = window.innerHeight;
+        const maxY = document.documentElement.scrollHeight - vh;
+        this.range = [maxY - 0.2 * vh, maxY];
+      },
+      update(p, active, now) {
+        const r = rect(line);
+        // on tall footers the line arrives late: until then he hovers on the jetpack
+        // just above the bottom edge (and above the phone's sticky call bar)
+        const bar = q(".mobile-cta.is-visible");
+        const floor = (bar ? rect(bar).top : window.innerHeight) - 28 * S;
+        const lifted = clamp((r.top - floor) / 60);
+        const P = pose({ x: r.right - (lite ? 24 : 44), y: Math.min(r.top, floor), face: -1 });
+        P.jet = lifted;
+        P.tuck = Math.max(0.4 * lifted, 0.4 * bump(span(p, 0, 0.3)));
+        P.y -= Math.sin(now / 260) * 4 * S * lifted;
+        if (lifted < 0.5 && p >= 0.3) P.armF = -150 + Math.sin(now / 140) * 14;
+        if (active)
+          P.say = {
+            text: "Thanks for stopping by!",
+            o: span(p, 0.45, 0.7) * (1 - lifted),
+            side: "left",
+          };
+        return P;
+      },
+    };
+  })();
+
+  // he steps aside while someone is typing in the contact form (not when they just
+  // click a topic chip or the WhatsApp button)
   const form = q(".contact__form");
   if (form) {
+    const typing = () =>
+      form.contains(document.activeElement) && document.activeElement.matches("input, textarea");
     const onFocus = () => {
-      hiddenByForm = true;
+      hiddenByForm = typing();
       wake(600);
     };
     const onBlur = () =>
       setTimeout(() => {
-        hiddenByForm = form.contains(document.activeElement);
+        hiddenByForm = typing();
         wake(600);
       }, 0);
     form.addEventListener("focusin", onFocus);
@@ -1211,8 +1258,8 @@ export function startBuilder({ lite = false } = {}) {
 
   /* ================= director ================= */
   const acts = lite
-    ? [Hero, ...liteActs].filter(Boolean)
-    : [Hero, Services, Work, Process, About, Contact].filter(Boolean);
+    ? [Hero, ...liteActs, Footer].filter(Boolean)
+    : [Hero, Services, Work, Process, About, Contact, Footer].filter(Boolean);
 
   function measure() {
     acts.forEach((a) => a.measure());
@@ -1243,7 +1290,10 @@ export function startBuilder({ lite = false } = {}) {
       face = Math.sign(B.x - A.x) || 1;
     }
     // y uses t, not e: both ends move with the page, so this keeps him on screen
-    const y = lerp(A.y, B.y, t) - 90 * S * bump(t) - Math.sin(now / 260) * 4 * S * jet;
+    const arc = lerp(A.y, B.y, t) - 90 * S * bump(t) - Math.sin(now / 260) * 4 * S * jet;
+    // and never above the navbar or below the screen (an end that doesn't move with
+    // the page, like the footer's hover, can otherwise pull him out of view)
+    const y = clamp(arc, navH() + 124 * S, window.innerHeight - 8);
     const dir = long && t >= 0.2 && t <= 0.8 ? 0 : face;
     return pose({
       x,

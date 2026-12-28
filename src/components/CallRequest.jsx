@@ -5,18 +5,20 @@ import profile from "../data/profile.json";
 import { mailtoHref, onCallRequest } from "../lib/contact";
 import { sendToInbox } from "../lib/sendForm";
 import { setScrollLocked } from "../lib/smoothScroll";
+import { CALL_WAYS, EMPTY_REACH } from "../lib/reachWays";
+import { ReachInput, WayPicker } from "./ReachFields";
 import { CalendarIcon, CheckIcon, CloseIcon, ShieldIcon } from "./Icons";
 
-const WAYS = ["Phone call", "WhatsApp call", "Google Meet"];
+const WAY_NAMES = Object.keys(CALL_WAYS);
 const SLOTS = ["Weekday mornings", "Weekday afternoons", "Weekday evenings", "Weekends"];
-const EMPTY = { name: "", reach: "", when: "", about: "" };
+const EMPTY = { name: "", ...EMPTY_REACH, when: "", about: "" };
 
 // "Book a free call" pop-up. Opened from any booking button (lib/contact.js);
 // the request is delivered straight to my inbox, no email app needed.
 function CallRequest() {
   const dialogRef = useRef(null);
   const [form, setForm] = useState(EMPTY);
-  const [way, setWay] = useState(WAYS[0]);
+  const [way, setWay] = useState(WAY_NAMES[0]);
   const [slots, setSlots] = useState([]);
   const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState(""); // "" | "sending" | "sent" | "error"
@@ -39,7 +41,7 @@ function CallRequest() {
     setScrollLocked(false);
     if (status === "sent") {
       setForm(EMPTY);
-      setWay(WAYS[0]);
+      setWay(WAY_NAMES[0]);
       setSlots([]);
     }
     if (status !== "sending") setStatus("");
@@ -60,13 +62,16 @@ function CallRequest() {
       current.includes(slot) ? current.filter((s) => s !== slot) : [...current, slot],
     );
 
+  const contact = CALL_WAYS[way];
+  const reach = form[contact.name].trim();
+
   const summary = () =>
     [
       `Hi ${profile.shortName}, I'd like to book a free 15-minute call.`,
       "",
       `Name: ${form.name.trim()}`,
-      `Reach me at: ${form.reach.trim()}`,
       `Best way: ${way}`,
+      `${contact.label}: ${reach}`,
       `Good times: ${slots.length ? slots.join(", ") : "Any"}`,
       form.when.trim() ? `Specific times: ${form.when.trim()}` : null,
       form.about.trim() ? `About: ${form.about.trim()}` : null,
@@ -87,11 +92,11 @@ function CallRequest() {
       await sendToInbox({
         subject: `Call request: ${form.name.trim()} (${way})`,
         fromName: form.name.trim(),
-        replyTo: form.reach.trim(),
+        replyTo: reach,
         fields: {
           name: form.name.trim(),
-          "reply to": form.reach.trim(),
           "call via": way,
+          [contact.field]: reach,
           "good times": slots.length ? slots.join(", ") : "Any",
           "specific times": form.when.trim() || "Not given",
           about: form.about.trim() || "Not given",
@@ -149,6 +154,13 @@ function CallRequest() {
               </div>
             </div>
 
+            <WayPicker
+              legend="How should we talk?"
+              ways={CALL_WAYS}
+              value={way}
+              onChange={setWay}
+            />
+
             <div className="field-row">
               <label className="field">
                 <span className="field__label">Your name</span>
@@ -161,37 +173,9 @@ function CallRequest() {
                   required
                 />
               </label>
-              <label className="field">
-                <span className="field__label">Email or phone</span>
-                <input
-                  name="reach"
-                  value={form.reach}
-                  onChange={edit}
-                  placeholder="So I can confirm"
-                  autoComplete="email"
-                  required
-                />
-              </label>
+              {/* changes with the way picked above: phone number, email, or "how?" */}
+              <ReachInput way={contact} value={form[contact.name]} onChange={edit} />
             </div>
-
-            <fieldset className="field">
-              <legend className="field__label">How should we talk?</legend>
-              <div className="topics" role="radiogroup" aria-label="How should we talk?">
-                {WAYS.map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    role="radio"
-                    aria-checked={way === option}
-                    className={`topic ${way === option ? "is-on" : ""}`}
-                    onClick={() => setWay(option)}
-                  >
-                    {way === option && <CheckIcon size={13} />}
-                    {option}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
 
             <fieldset className="field">
               <legend className="field__label">

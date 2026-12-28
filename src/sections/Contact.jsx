@@ -11,6 +11,8 @@ import {
   whatsappHref,
 } from "../lib/contact";
 import { canSendDirectly, sendToInbox } from "../lib/sendForm";
+import { EMPTY_REACH, REPLY_WAYS } from "../lib/reachWays";
+import { ReachInput, WayPicker } from "../components/ReachFields";
 import {
   ArrowUpRight,
   CalendarIcon,
@@ -22,12 +24,16 @@ import {
 } from "../components/Icons";
 
 const TOPICS = ["Website", "Data & records", "Automation", "AI feature", "Not sure yet"];
-const EMPTY = { name: "", reach: "", message: "" };
+const EMPTY = { name: "", ...EMPTY_REACH, message: "" };
+const FIRST_WAY = Object.keys(REPLY_WAYS)[0];
 
 function Contact() {
   const formRef = useRef(null);
   const [form, setForm] = useState(EMPTY);
   const [topics, setTopics] = useState([]);
+  const [way, setWay] = useState(FIRST_WAY);
+  const reply = REPLY_WAYS[way];
+  const reach = form[reply.name].trim();
   const [copied, setCopied] = useState(false);
   // "" | "sending" | "sent" | "error" | "whatsapp" | "email-app"
   const [status, setStatus] = useState("");
@@ -46,7 +52,7 @@ function Contact() {
     const lines = [`Hi ${profile.shortName},`, "", form.message.trim(), ""];
     if (topics.length) lines.push(`I need help with: ${topics.join(", ")}`);
     lines.push(`Name: ${form.name.trim()}`);
-    if (form.reach.trim()) lines.push(`Reach me at: ${form.reach.trim()}`);
+    lines.push(`Reply by: ${way} (${reach})`);
     return lines.join("\n");
   };
 
@@ -75,10 +81,11 @@ function Contact() {
       await sendToInbox({
         subject: subject(),
         fromName: form.name.trim(),
-        replyTo: form.reach.trim(),
+        replyTo: reach,
         fields: {
           name: form.name.trim(),
-          "reply to": form.reach.trim(),
+          "reply by": way,
+          [reply.field]: reach,
           "needs help with": topics.length ? topics.join(", ") : "Not specified",
           message: form.message.trim(),
         },
@@ -86,6 +93,7 @@ function Contact() {
       setStatus("sent");
       setForm(EMPTY);
       setTopics([]);
+      setWay(FIRST_WAY);
     } catch {
       setStatus("error");
     }
@@ -209,6 +217,13 @@ function Contact() {
             <form ref={formRef} className="contact__form" onSubmit={sendMessage}>
               <h3 className="contact__form-title">Or send a quick message</h3>
 
+              <WayPicker
+                legend="How should I reply?"
+                ways={REPLY_WAYS}
+                value={way}
+                onChange={setWay}
+              />
+
               <div className="field-row">
                 <label className="field">
                   <span className="field__label">Your name</span>
@@ -221,17 +236,8 @@ function Contact() {
                     autoComplete="name"
                   />
                 </label>
-                <label className="field">
-                  <span className="field__label">Email or phone</span>
-                  <input
-                    name="reach"
-                    value={form.reach}
-                    onChange={edit}
-                    placeholder="So I can reply to you"
-                    autoComplete="email"
-                    required
-                  />
-                </label>
+                {/* changes with the way picked above: email, phone number, or "where?" */}
+                <ReachInput way={reply} value={form[reply.name]} onChange={edit} />
               </div>
 
               <fieldset className="field">
